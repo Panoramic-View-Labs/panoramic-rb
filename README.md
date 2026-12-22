@@ -1,6 +1,6 @@
 # panoramic-rb
 
-Thin Ruby gem (`panoramic_view`) and optional Rails guard (`panoramic_view/rails/append_only`) for **Panoramic View Labs**, extracted from `media-pipeline` with zero mandatory runtime dependencies.
+Thin Ruby gem (`panoramic_view`) and optional ActiveRecord guard (`panoramic_view/active_record_append_only`) for **Panoramic View Labs**, extracted from `media-pipeline` with zero mandatory runtime dependencies.
 
 ## Modules
 
@@ -9,7 +9,7 @@ Thin Ruby gem (`panoramic_view`) and optional Rails guard (`panoramic_view/rails
 - `PanoramicView::Carrier` — `ENV` and HTTP header propagation (`PANORAMIC_*` / `X-Panoramic-*` / `TRACEPARENT`).
 - `PanoramicView::Calibration` — cohort-isolated (`operational` vs `control`) empirical percentiles (`p50`/`p90`/`p95`/`p99`).
 - `PanoramicView::SloEvaluator` — policy-window SLO evaluation with `minimum_samples` and `sustain_windows` alerting state machine.
-- `PanoramicView::Rails::AppendOnly` — opt-in ActiveRecord `before_update`/`before_destroy` immutability guard.
+- `PanoramicView::ActiveRecordAppendOnly` — opt-in ActiveRecord `before_update`/`before_destroy` immutability guard.
 
 ## Verification
 

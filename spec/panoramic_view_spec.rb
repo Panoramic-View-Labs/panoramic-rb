@@ -4,7 +4,7 @@ require "json"
 require "open3"
 require "tmpdir"
 require_relative "../lib/panoramic_view"
-require_relative "../lib/panoramic_view/rails/append_only"
+require_relative "../lib/panoramic_view/active_record_append_only"
 
 RSpec.describe PanoramicView do
   describe PanoramicView::Event do
@@ -146,7 +146,7 @@ RSpec.describe PanoramicView do
     end
   end
 
-  describe PanoramicView::Rails::AppendOnly do
+  describe PanoramicView::ActiveRecordAppendOnly do
     it "wires before_update and before_destroy callbacks that raise ActiveRecord::ReadOnlyRecord" do
       stub_const("ActiveRecord", Module.new)
       stub_const("ActiveRecord::ReadOnlyRecord", Class.new(StandardError))
@@ -158,7 +158,7 @@ RSpec.describe PanoramicView do
           def before_update(sym) = @callbacks << [:update, sym]
           def before_destroy(sym) = @callbacks << [:destroy, sym]
         end
-        include PanoramicView::Rails::AppendOnly
+        include PanoramicView::ActiveRecordAppendOnly
       end
       expect(klass.callbacks).to eq([%i[update prevent_panoramic_mutation], %i[destroy prevent_panoramic_mutation]])
       expect { klass.new.send(:prevent_panoramic_mutation) }.to raise_error(ActiveRecord::ReadOnlyRecord)

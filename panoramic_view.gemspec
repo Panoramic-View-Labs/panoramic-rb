@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Thin Ruby and Rails adapters for Panoramic View"
   spec.description = "OTel-inspired semantic conventions, panoramic.event.v1 emitter, " \
                      "cohort-isolated calibration, SLO evaluator, and append-only Rails guard."
-  spec.homepage = "https://github.com/Panoramic-View-Labs/panoramic-rb"
+  spec.homepage = "https://github.com/panoramicviewlabs/panoramic-rb"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.3"
 

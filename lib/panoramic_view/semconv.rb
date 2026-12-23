@@ -29,6 +29,9 @@ module PanoramicView
       PANORAMIC_BOUNDARY_PAIR_ID: "panoramic.boundary.pair_id",
       PANORAMIC_BOUNDARY_ROLE: "panoramic.boundary.role",
       PANORAMIC_BOUNDARY_URI: "panoramic.boundary.uri",
+      PANORAMIC_INTERRUPT_KIND: "panoramic.interrupt.kind",
+      PANORAMIC_EXCEPTION_TYPE: "panoramic.exception.type",
+      PANORAMIC_EXCEPTION_SIGNATURE: "panoramic.exception.signature",
       PANORAMIC_GATE_ID: "panoramic.gate.id",
       PANORAMIC_GATE_ROUTE_ID: "panoramic.gate.route_id",
       PANORAMIC_GATE_DECISION: "panoramic.gate.decision",
@@ -45,7 +48,18 @@ module PanoramicView
       PANORAMIC_CODE_REVISION: "panoramic.code.revision",
       PANORAMIC_CODE_FILEPATH: "panoramic.code.filepath",
       PANORAMIC_CODE_LINENO: "panoramic.code.lineno",
-      PANORAMIC_CODE_FUNCTION: "panoramic.code.function"
+      PANORAMIC_CODE_FUNCTION: "panoramic.code.function",
+      PANORAMIC_CAUSAL_SEQ: "panoramic.causal.seq",
+      PANORAMIC_TRANSITION_FROM_STATE: "panoramic.transition.from_state",
+      PANORAMIC_TRANSITION_TO_STATE: "panoramic.transition.to_state",
+      PANORAMIC_TRANSITION_SEAM: "panoramic.transition.seam",
+      PANORAMIC_SAMPLING_POLICY: "panoramic.sampling.policy",
+      PANORAMIC_SAMPLING_EFFECTIVE_RATE: "panoramic.sampling.effective_rate",
+      PANORAMIC_SAMPLING_FOQA_MARGIN_MS: "panoramic.sampling.foqa_margin_ms",
+      PANORAMIC_FEATURE_FLAG_KEY: "panoramic.feature_flag.key",
+      PANORAMIC_FEATURE_FLAG_VARIANT: "panoramic.feature_flag.variant",
+      PANORAMIC_NARRATIVE_REF: "panoramic.narrative.ref",
+      PANORAMIC_NARRATIVE_TENSION: "panoramic.narrative.tension"
     }.freeze
 
     PANORAMIC_JOURNEY_ID = "panoramic.journey.id"
@@ -72,6 +86,9 @@ module PanoramicView
     PANORAMIC_BOUNDARY_PAIR_ID = "panoramic.boundary.pair_id"
     PANORAMIC_BOUNDARY_ROLE = "panoramic.boundary.role"
     PANORAMIC_BOUNDARY_URI = "panoramic.boundary.uri"
+    PANORAMIC_INTERRUPT_KIND = "panoramic.interrupt.kind"
+    PANORAMIC_EXCEPTION_TYPE = "panoramic.exception.type"
+    PANORAMIC_EXCEPTION_SIGNATURE = "panoramic.exception.signature"
     PANORAMIC_GATE_ID = "panoramic.gate.id"
     PANORAMIC_GATE_ROUTE_ID = "panoramic.gate.route_id"
     PANORAMIC_GATE_DECISION = "panoramic.gate.decision"
@@ -89,6 +106,17 @@ module PanoramicView
     PANORAMIC_CODE_FILEPATH = "panoramic.code.filepath"
     PANORAMIC_CODE_LINENO = "panoramic.code.lineno"
     PANORAMIC_CODE_FUNCTION = "panoramic.code.function"
+    PANORAMIC_CAUSAL_SEQ = "panoramic.causal.seq"
+    PANORAMIC_TRANSITION_FROM_STATE = "panoramic.transition.from_state"
+    PANORAMIC_TRANSITION_TO_STATE = "panoramic.transition.to_state"
+    PANORAMIC_TRANSITION_SEAM = "panoramic.transition.seam"
+    PANORAMIC_SAMPLING_POLICY = "panoramic.sampling.policy"
+    PANORAMIC_SAMPLING_EFFECTIVE_RATE = "panoramic.sampling.effective_rate"
+    PANORAMIC_SAMPLING_FOQA_MARGIN_MS = "panoramic.sampling.foqa_margin_ms"
+    PANORAMIC_FEATURE_FLAG_KEY = "panoramic.feature_flag.key"
+    PANORAMIC_FEATURE_FLAG_VARIANT = "panoramic.feature_flag.variant"
+    PANORAMIC_NARRATIVE_REF = "panoramic.narrative.ref"
+    PANORAMIC_NARRATIVE_TENSION = "panoramic.narrative.tension"
 
     METRIC_SAFE_ATTRIBUTES = [
       "panoramic.workflow.id",
@@ -105,16 +133,28 @@ module PanoramicView
       "panoramic.surface",
       "panoramic.outcome",
       "panoramic.boundary.role",
+      "panoramic.interrupt.kind",
+      "panoramic.exception.type",
       "panoramic.gate.id",
       "panoramic.gate.route_id",
       "panoramic.gate.decision",
       "panoramic.gate.disposition",
       "panoramic.gate.reason_code",
-      "panoramic.gate.owner"
+      "panoramic.gate.owner",
+      "panoramic.transition.from_state",
+      "panoramic.transition.to_state",
+      "panoramic.transition.seam",
+      "panoramic.sampling.policy",
+      "panoramic.feature_flag.key",
+      "panoramic.feature_flag.variant",
+      "panoramic.narrative.tension"
     ].freeze
 
     PANORAMIC_COHORT_VALUES = %w[operational control].freeze
-    PANORAMIC_BOUNDARY_ROLE_VALUES = %w[ingress egress handoff gate checkpoint error].freeze
+    PANORAMIC_BOUNDARY_ROLE_VALUES = %w[ingress egress handoff gate checkpoint interrupt error].freeze
+    PANORAMIC_INTERRUPT_KIND_VALUES = %w[signal timeout backpressure human_cancel gate_hold].freeze
     PANORAMIC_GATE_DISPOSITION_VALUES = %w[continued held deferred rejected failed].freeze
+    PANORAMIC_SAMPLING_POLICY_VALUES = %w[head boundary_tail stratified_quota foqa_near_miss].freeze
+    PANORAMIC_NARRATIVE_TENSION_VALUES = %w[aligned broken_promise unaccounted_delay silent_drift stale_narrative unknown].freeze
   end
 end

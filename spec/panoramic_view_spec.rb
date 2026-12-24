@@ -164,4 +164,30 @@ RSpec.describe PanoramicView do
       expect { klass.new.send(:prevent_panoramic_mutation) }.to raise_error(ActiveRecord::ReadOnlyRecord)
     end
   end
+
+  describe PanoramicView::Narrative do
+    it "evaluates aligned vs broken_promise runs with explicit assumptions" do
+      contract = {
+        stated_purpose: "Carry uploads cleanly to publication.",
+        promise: "Close ingress pairs 1:1.",
+        assumptions: ["Daily YouTube quota > 501 units"],
+        acceptable_interrupts: ["quota_hold"]
+      }
+      aligned = described_class.evaluate_tension(
+        contract,
+        [
+          { journey_id: "j1", checkpoint_id: "in", outcome: "ok", boundary: { pair_id: "p1", role: "ingress" } },
+          { journey_id: "j1", checkpoint_id: "out", outcome: "ok", boundary: { pair_id: "p1", role: "egress" } }
+        ]
+      )
+      expect(aligned[:tension]).to eq("aligned")
+      expect(aligned[:assumptions]).to eq(["Daily YouTube quota > 501 units"])
+
+      broken = described_class.evaluate_tension(
+        contract,
+        [{ journey_id: "j2", checkpoint_id: "in", outcome: "ok", boundary: { pair_id: "p2", role: "ingress" } }]
+      )
+      expect(broken[:tension]).to eq("broken_promise")
+    end
+  end
 end
